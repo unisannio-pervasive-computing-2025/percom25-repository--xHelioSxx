@@ -1,0 +1,57 @@
+Sviluppare un sistema client-server (mobile + backend) per la  gestione  di  una
+community di lezioni private e tutoring tra studenti e professionisti.
+
+Lo scopo del sistema è fornire un’alternativa efficace ai canali tradizionali di
+ripetizioni/lezioni, favorendo l’incontro tra chi offre competenze (tutor) e chi
+necessita di supporto in specifiche materie o skill  (studenti,  professionisti,
+hobbisti).
+Il sistema può essere utilizzato sia da utenti non registrati  che,  ovviamente,
+da utenti registrati: i primi potranno cercare lezioni disponibili, visualizzare
+i profili pubblici dei tutor e procedere alla registrazione; i  secondi  avranno
+accesso a funzionalità avanzate. In particolare, gli utenti registrati potranno:
+- ricercare lezioni filtrando  per  materia,  livello,  lingua,  fascia  oraria  e
+modalità (online/presenza);
+- prenotare una o più sessioni di lezione;
+- cancellare le prenotazioni secondo le politiche previste;
+- lasciare recensioni e valutazioni a seguito della lezione.
+
+Per assumere il ruolo di  tutor  e  poter  pubblicare  lezioni  sarà  necessario
+fornire  alcune  informazioni  aggiuntive:  dati  anagrafici   completi,   breve
+biografia, elenco  delle  competenze,  tariffa  oraria  e  almeno  un  documento
+giustificativo (ad  esempio  certificazioni,  titolo  di  studio  o  portfolio),
+caricato come file pdf nel profilo. Per semplicità si assuma che il controllo di
+validità di tali documenti da parte del sistema vada sempre a buon fine.
+
+Ogni sessione di lezione pubblicata da un tutor dovrà indicare:
+- materia/argomento trattato;
+- livello (es. scuole medie, superiori, università, professional, base/avanzato);
+- durata (es. 60/90 minuti);
+- modalità (online tramite piattaforma esterna o presenza, con  indicazione  della
+zona);
+- numero massimo di partecipanti (lezione individuale o di gruppo);
+- costo totale della sessione.
+
+Nel caso di lezioni di gruppo, il costo per singolo partecipante sarà  calcolato
+automaticamente  dividendo  il  costo  totale  per  il   numero   effettivo   di
+partecipanti confermati. In caso di cancellazioni entro il  termine  consentito,
+il sistema ricalcola la quota dei restanti partecipanti o annulla la sessione se
+non vengono rispettate le soglie  minime  (per  semplicità  si  possono  fissare
+regole base).
+
+È prevista la funzionalità di pagamento online: al momento  della  prenotazione,
+lo studente blocca l’importo dovuto tramite carta di credito. Al  termine  della
+lezione, tutor e studente confermano l’avvenuto svolgimento (tramite codice o QR
+code generato dal  sistema).  Solo  dopo  doppia  conferma  il  pagamento  viene
+finalizzato.
+
+Il pagamento avviene dallo  studente  verso  la  piattaforma  tramite  carta  di
+credito (si assuma che vada sempre a buon fine). La piattaforma accredita poi al
+tutor l’importo dovuto al  netto  di  una  percentuale  trattenuta  dal  portale
+(configurabile da backend, si assuma 10%).  Ad  ogni  account  con  ruolo  tutor
+confermato è associato un conto economico virtuale, in cui vengono accumulati  i
+compensi maturati dalle lezioni svolte; dal  conto  è  possibile  richiedere  il
+trasferimento verso un conto bancario esterno (per semplicità  si  può  assumere
+sempre eseguito con successo).
+
+La componente client può essere sviluppata per piattaforma  Android  o  Flutter;
+per la componente server si può optare per FireBase, Vert.X o Spring.
